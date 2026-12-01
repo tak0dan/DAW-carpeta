@@ -13,3 +13,8 @@ Environment/tooling coursework (topic 1): Cloud and IDEs, development planning, 
 - **Git knowledge applies to the whole repository** — every folder here and in `../DAW_2/` is version-controlled with it.
 - The Cloud/IDE topic continues in **`../../DAW_2/Public-Cloud/`** (second year).
 - Sibling folders follow the standard `Material_*` layout described in [../README.md](../README.md).
+
+## Tema 2 — Docker Compose
+
+- `Material_deberes/tema2/` — compose files, `app.js` and the `.odt` sources (UD02(II)-6 and UD02(III)-6)
+- `Proyectos_formato_correcto/tema2/` — deliverables in PDF
