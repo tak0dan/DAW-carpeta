@@ -1,4 +1,44 @@
-"use strict";
+// Exercises: searching in an array of objects.
+
+// INSTRUCTIONS:
+//
+// Implement what is requested in the following sections by using
+// generic (non ad-hoc) code, then deliver this updated file.
+//
+// For each section:
+// - A "STUB" is presented showing and logging what should be obtained
+//   in that particular case, for ease comparison.
+// - Then, a tag "YOUR_CODE_HERE" indicates where your code should be
+//   placed (just after that line).
+// - Then, the result of your work is logged (and can be visually
+//   compared with the expected result shown by the stub).
+// - Take into account the other code you see (the variables declared
+//   are the ones to be used).
+//
+// Unless otherwhise specified:
+// - Don't deep copy users.
+// - The original array and its objects should be preserved exactly as
+//   it is.
+// - Don't flashforward into the jsinfo course: stick to what has
+//   already been covered.
+// - Don't search the Web (no Googling).
+// - Don't ask to a generative AI (no ChatGPTing).
+// - In any case, put a disclaimer if not following the instructions
+//   with accuracy and precision. If you have to relax restrictions, do
+//   it in this order:
+//   1. Not obeying restrictions like "single expression" or "don't use
+//      array methods" and/or implementing more ad-hoc solution than
+//      requested (solution works for a more particular case than
+//      expected).
+//      - Note: if you are not able to do the question number 3 in a
+//        generic way, ask for hints in the forum. The technique used
+//        there can then be extrapolated for further questions.
+//   2. Flashforward in jsinfo, but stick to it. But starting from here
+//      it is a symptom that you've better ask for help (course forum).
+//   3. Web search. But you stand up for the code you use.
+//   4. Generative AI. Again, you stand up for the code you use.
+
+'use strict';
 
 const log = console.log;
 const dir = console.dir;
@@ -32,9 +72,9 @@ dir(user);
 
 // YOUR_CODE_HERE:
 user = undefined;
-for (let i = 0; i < users.length; i++) {
-  if (users[i].n === name) {
-    user = users[i];
+for (let item of users) {
+  if (item.n === name) {
+    user = item;
     break;
   }
 }
@@ -51,7 +91,7 @@ user = users[2];
 dir(user);
 
 // YOUR_CODE_HERE:
-user = users.find(function (item) { return item.n === name; });
+user = users.find(item => item.n === name);
 
 dir(user);
 
@@ -67,9 +107,7 @@ user = users[2];
 dir(user);
 
 // YOUR_CODE_HERE:
-user = users.find(function (item) {
-  return item.n.toLowerCase() === name.toLowerCase();
-});
+user = users.find(item => item.n.toLowerCase() === name.toLowerCase());
 
 dir(user);
 
@@ -85,16 +123,18 @@ user = users[2];
 dir(user);
 
 // YOUR_CODE_HERE:
-function normalizeSpanishName(value) {
-  return value.toLowerCase().replace(/[áéíóúüñ]/g, function (letter) {
-    const accents = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ü: 'u', ñ: 'n' };
-    return accents[letter];
-  });
+function simplify(text) {
+  const accented = 'áéíóúü';
+  const plain = 'aeiouu';
+  let result = '';
+  for (let char of text.toLowerCase()) {
+    let pos = accented.indexOf(char);
+    result += pos === -1 ? char : plain[pos];
+  }
+  return result;
 }
 
-user = users.find(function (item) {
-  return normalizeSpanishName(item.n) === normalizeSpanishName(name);
-});
+user = users.find(item => simplify(item.n) === simplify(name));
 
 dir(user);
 
@@ -113,9 +153,7 @@ users2 = [users[2], users[3]]; // Ángel and anonymous objs
 dir(users2);
 
 // YOUR_CODE_HERE:
-users2 = users.filter(function (item) {
-  return normalizeSpanishName(item.n).startsWith(normalizeSpanishName(prefix));
-});
+users2 = users.filter(item => simplify(item.n).startsWith(simplify(prefix)));
 
 dir(users2);
 
@@ -130,9 +168,7 @@ users2 = [users[2], users[3]]; // Ángel and anonymous objs
 dir(users2);
 
 // YOUR_CODE_HERE:
-users2 = users.filter(function (item) {
-  return normalizeSpanishName(item.n).includes(normalizeSpanishName(str));
-});
+users2 = users.filter(item => simplify(item.n).includes(simplify(str)));
 
 dir(users2);
 
@@ -147,13 +183,11 @@ users2 = [users[4]]; // Alí
 dir(users2);
 
 // YOUR_CODE_HERE:
-function normalizeAllAccents(value) {
-  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function simplifyAll(text) {
+  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 }
 
-users2 = users.filter(function (item) {
-  return normalizeAllAccents(item.n).includes(normalizeAllAccents(str));
-});
+users2 = users.filter(item => simplifyAll(item.n).includes(simplifyAll(str)));
 
 dir(users2);
 
@@ -173,8 +207,8 @@ dir(user);
 
 // YOUR_CODE_HERE:
 usersByName = {};
-for (let i = 0; i < users.length; i++) {
-  usersByName[users[i].n] = users[i];
+for (let item of users) {
+  usersByName[item.n] = item;
 }
 user = usersByName[name];
 
@@ -192,10 +226,8 @@ user = users[2];
 dir(user);
 
 // YOUR_CODE_HERE:
-usersByName = users.reduce(function (dictionary, item) {
-  dictionary[item.n] = item;
-  return dictionary;
-}, {});
+usersByName = users.reduce(
+  (dictionary, item) => Object.assign(dictionary, { [item.n]: item }), {});
 user = usersByName[name];
 
 dir(user);
@@ -212,11 +244,8 @@ user = users[2];
 dir(user);
 
 // YOUR_CODE_HERE:
-const usersByMap = new Map();
-for (let i = 0; i < users.length; i++) {
-  usersByMap.set(users[i].n, users[i]);
-}
-user = usersByMap.get(name);
+usersByName = new Map(users.map(item => [item.n, item]));
+user = usersByName.get(name);
 
 dir(user);
 
@@ -230,10 +259,8 @@ user = users[2];
 dir(user);
 
 // YOUR_CODE_HERE:
-const usersByNormalizedName = new Map();
-for (let i = 0; i < users.length; i++) {
-  usersByNormalizedName.set(normalizeAllAccents(users[i].n), users[i]);
-}
-user = usersByNormalizedName.get(normalizeAllAccents(name));
+usersByName = new Map(users.map(item => [simplify(item.n), item]));
+user = usersByName.get(simplify(name));
 
 dir(user);
+
