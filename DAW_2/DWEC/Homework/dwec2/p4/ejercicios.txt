@@ -1,0 +1,72 @@
+Con este texto:
+
+A Susana y Ana les gustaba la lana. Y el cuero. Y la pana.
+
+Di las expresiones regulares para hacer match de golpe a todas las cosas
+"subrayadas" de cada línea (todas las regexpr tendrán al menos un flag
+de match global):
+
+1.
+A Susana y Ana les gustaba la lana. Y el cuero. Y la pana.
+     ---   ---                 ---                    ---
+
+Respuesta: /ana/gi
+2.
+A Susana y Ana les gustaba la lana. Y el cuero. Y la pana.
+         -------                    ----        ---
+
+Respuesta: /y.*?l/gi
+3.
+A Susana y Ana les gustaba la lana. Y el cuero. Y la pana.
+-
+
+Respuesta: /^A/g
+
+4.
+A Susana y Ana les gustaba la lana. Y el cuero. Y la pana.
+                                 --          --         --
+
+Respuesta: /[ao]\./g
+5.
+A Susana y Ana les gustaba la lana. Y el cuero. Y la pana.
+                                                        --
+
+Respuesta: /a\.$/g
+
+"Subraya" en el texto lo que cazarán las siguientes expresiones
+regulares:
+
+6. /^.*s/
+A Susana y Ana les gustaba la lana. Y el cuero. Y la pana.
+----------------------
+
+7. /na.*?u/
+A Susana y Ana les gustaba la lana. Y el cuero. Y la pana.
+      ---------------
+
+8. /a.a/i
+A Susana y Ana les gustaba la lana. Y el cuero. Y la pana.
+     ---
+
+9. /na.*na/
+A Susana y Ana les gustaba la lana. Y el cuero. Y la pana.
+      ---------------------------------------------------
+
+
+Responde también a estas otras cuestiones:
+
+10. Indica una regexpr que haga match en un texto a todas la variantes
+    de la palabra "niño" (inicio de frase o no, masculino o femenino,
+    plural o singular), pero sin usar '|' para especificar alternativas.
+
+Respuesta: /\bniñ[oa]s?\b/gi
+
+11. Indica una regexpr que haga match a las fechas en formato
+    YYYY/MM/DD.
+
+Respuesta: /\b\d{4}\/\d{2}\/\d{2}\b/g
+
+12. Indica otra que haga match a las fechas, ya sean en formato
+    YYYY/MM/DD como en formato YYYY/M/D.
+
+Respuesta: /\b\d{4}\/\d{1,2}\/\d{1,2}\b/g

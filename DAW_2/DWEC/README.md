@@ -30,9 +30,9 @@
 | dwec1p4: exam-type exercise | `Homework/dwec1/p4/` | solved |
 | dwec1 exam material | `Homework/dwec1/pn/` | |
 | dwec2p1: arrays and functions | `Homework/dwec2/p1/` | solved |
-| dwec2p2: array methods | `Homework/dwec2/p2/` | statement only |
+| dwec2p2: array methods | `Homework/dwec2/p2/` | solved |
 | dwec2p3: search in array of objects | `Homework/dwec2/p3/` | solved |
-| dwec2p4: regular expressions | `Homework/dwec2/p4/` | statement only |
+| dwec2p4: regular expressions | `Homework/dwec2/p4/` | solved |
 | dwec2 exam preparation | `Homework/dwec2/pn/` | |
 
 The `*.bundle` files keep the Git history of tasks that were their own repositories
